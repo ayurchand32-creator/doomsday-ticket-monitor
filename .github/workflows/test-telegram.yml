@@ -1,0 +1,50 @@
+
+name: Test Telegram Notification
+
+on:
+  workflow_dispatch:
+
+jobs:
+  send-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send test message
+        env:
+          BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          python - <<'PY'
+          import os
+          import json
+          import urllib.request
+          import urllib.error
+
+          token = os.environ["BOT_TOKEN"]
+          chat_id = os.environ["CHAT_ID"]
+
+          if not token or not chat_id:
+              raise SystemExit("Telegram credentials are missing.")
+
+          url = f"https://api.telegram.org/bot{token}/sendMessage"
+          data = json.dumps({
+              "chat_id": chat_id,
+              "text": "Success! Your Doomsday ticket-monitoring alerts are connected. 🚀"
+          }).encode("utf-8")
+
+          request = urllib.request.Request(
+              url,
+              data=data,
+              headers={"Content-Type": "application/json"}
+          )
+
+          try:
+              with urllib.request.urlopen(request, timeout=20) as response:
+                  result = json.loads(response.read().decode("utf-8"))
+                  if not result.get("ok"):
+                      raise SystemExit("Telegram rejected the message.")
+                  print("Telegram test notification sent successfully.")
+          except urllib.error.HTTPError as error:
+              raise SystemExit(
+                  f"Telegram returned HTTP {error.code}. Check your saved secrets."
+              )
+          PY
