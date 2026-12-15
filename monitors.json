@@ -1,0 +1,49 @@
+{
+  "movie_title": "Avengers: Doomsday",
+  "sources": [
+    {
+      "id": "qfx_upcoming",
+      "name": "QFX — Coming Soon",
+      "type": "qfx_upcoming",
+      "url": "https://www.qfxcinemas.com/upcoming",
+      "movie_id": "723"
+    },
+    {
+      "id": "qfx_booking",
+      "name": "QFX — Doomsday booking page",
+      "type": "qfx_booking",
+      "url": "https://www.qfxcinemas.com/now-showing-booking/723/1/",
+      "movie_id": "723"
+    },
+    {
+      "id": "one_home",
+      "name": "One Cinemas — homepage",
+      "type": "one_home",
+      "url": "https://www.onecinemas.com/",
+      "variants": [
+        {
+          "label": "2D",
+          "movie_id": "5380"
+        },
+        {
+          "label": "3D",
+          "movie_id": "5382"
+        }
+      ]
+    },
+    {
+      "id": "one_2d_detail",
+      "name": "One Cinemas — 2D details",
+      "type": "one_detail",
+      "url": "https://www.onecinemas.com/moviedetail/5380/Avengers:-Doomsday-(2D)",
+      "variant": "2D"
+    },
+    {
+      "id": "one_3d_detail",
+      "name": "One Cinemas — 3D details",
+      "type": "one_detail",
+      "url": "https://www.onecinemas.com/moviedetail/5382/Avengers:-Doomsday-(3D)",
+      "variant": "3D"
+    }
+  ]
+}
